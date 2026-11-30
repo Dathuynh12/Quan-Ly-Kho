@@ -10,3 +10,14 @@
 - Cập nhật docs/api/*.md cùng bước với endpoint; ví dụ JSON phải lấy từ response thật.
 - Không tự đổi các quyết định trong docs/QUYET_DINH_NGHIEP_VU.md; thấy mâu thuẫn thì hỏi.
 - Khi xong: chạy test và trả BÁO CÁO đúng mẫu gồm: BAO CAO BUOC <Bnn>; Ket qua test x/y PASS -> DAT hoặc CHUA DAT; File da tao/sua; Lenh da chay va ket qua that; Loi con ton tai; Ban can kiem tra tay (1-3 việc); Buoc tiep theo (chỉ ghi khi DAT). Có FAIL thì không được tuyên bố đạt; tự sửa tối đa 3 vòng, vẫn FAIL thì dừng và nêu nguyên nhân.
+
+## LUẬT GHI CHÚ CHO NGƯỜI MỚI HỌC
+- Người làm backend còn mới với code nên mọi file PHP PHẢI dễ hiểu. Ghi chú bằng tiếng Việt đơn giản, giải thích VÌ SAO chứ không chỉ làm gì, và dùng ví dụ số cụ thể (ví dụ MULE39D tồn 20 + 19 = 39).
+- Đầu mỗi file PHP có khối 3-5 dòng: FILE, LÀM GÌ, NHẬN VÀO, TRẢ RA, CÓ THỂ BÁO LỖI GÌ.
+- Mỗi hàm service có chú thích Đầu vào, Đầu ra, Lỗi có thể ném.
+- Bắt buộc chú thích các dòng sau: câu SQL dùng dấu ? (prepared statement), password_hash và password_verify, session, beginTransaction/commit/rollBack, FOR UPDATE, ON DUPLICATE KEY UPDATE, kiểm tra quyền (requireRole), mọi chỗ throw AppException (ghi rõ ứng với BR hoặc EX nào), mọi câu JOIN, GROUP BY, SUM.
+- Hàm dài thì đánh số bước: Bước 1/5, Bước 2/5...
+- Gắn mã đặc tả ngay tại dòng thực thi quy tắc, ví dụ: // BR-06: không cho tồn kho âm.
+- Không chú thích dòng hiển nhiên (ví dụ tăng biến đếm).
+- Mỗi bước B tạo thêm docs/HOC_CODE/Bnn.md gồm: (1) bước này làm gì bằng lời thường, (2) luồng chạy vẽ bằng chữ từ lúc frontend gọi API đến lúc có JSON trả về, (3) 5 khái niệm mới của bước, (4) 3 câu tự kiểm tra có đáp án ở cuối file, (5) cách tự thử bằng trình duyệt hoặc phpMyAdmin.
+- Chú thích không được làm đổi hành vi: sau khi thêm chú thích, kết quả test phải y hệt.
