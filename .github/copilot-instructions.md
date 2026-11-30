@@ -1,0 +1,12 @@
+- Người dùng là BACKEND. Chỉ được tạo/sửa file trong backend/, database/, docs/, .github/. Tuyệt đối không sửa frontend/. Nếu yêu cầu nào buộc phải sửa frontend/ thì dừng và báo.
+- Chỉ làm đúng bước được giao (B0..B14). Không làm trước bước sau, không refactor ngoài phạm vi.
+- Công nghệ: PHP >= 8.0 thuần, PDO + prepared statements, MySQL/MariaDB của XAMPP. Không Composer, không framework.
+- Đặt tên: bảng, cột, trường JSON dùng tiếng Việt không dấu snake_case (ma_san_pham, so_luong, vi_tri...). Class, hàm, biến PHP dùng tiếng Anh.
+- Phân lớp: api/ (mỏng: kiểm quyền, đọc request, gọi service, trả JSON) -> services/ (luật nghiệp vụ) -> repositories/ (SQL). Không SQL trong api/ và services/, không logic nghiệp vụ trong api/.
+- Response chuẩn: thành công {success:true, data, message}; lỗi {success:false, error:{code, message, fields?}}. Chỉ dùng Response::ok / Response::fail, không echo hay die thủ công.
+- Mọi thay đổi tồn kho nằm trong một transaction PDO cùng với việc ghi lich_su_ton_kho. Không bao giờ để tồn kho âm.
+- Mỗi bước có tests/bNN_ten.php dùng tests/_lib.php, in [PASS]/[FAIL] từng ca và dòng ==== Bnn: x/y PASS ====. Dữ liệu test dùng tiền tố TEST_ và phải tự dọn.
+- Chạy PHP bằng `php` hoặc `D:/2027/xampp folder/php/php.exe`. Giả định Apache và MySQL đã bật; URL API lấy từ backend/config/config.php, hiện tại là http://localhost/quanlikho/backend/api.
+- Cập nhật docs/api/*.md cùng bước với endpoint; ví dụ JSON phải lấy từ response thật.
+- Không tự đổi các quyết định trong docs/QUYET_DINH_NGHIEP_VU.md; thấy mâu thuẫn thì hỏi.
+- Khi xong: chạy test và trả BÁO CÁO đúng mẫu gồm: BAO CAO BUOC <Bnn>; Ket qua test x/y PASS -> DAT hoặc CHUA DAT; File da tao/sua; Lenh da chay va ket qua that; Loi con ton tai; Ban can kiem tra tay (1-3 việc); Buoc tiep theo (chỉ ghi khi DAT). Có FAIL thì không được tuyên bố đạt; tự sửa tối đa 3 vòng, vẫn FAIL thì dừng và nêu nguyên nhân.

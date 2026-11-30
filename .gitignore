@@ -1,0 +1,6 @@
+backend/config/config.php
+backend/storage/logs/*.log
+*.log
+.vscode/
+Thumbs.db
+.DS_Store
